@@ -11,6 +11,7 @@ import {
 import { MdArrowOutward } from "react-icons/md";
 import { FiArrowDown } from "react-icons/fi";
 import HeroNavbar from "./HeroNavbar";
+import LiquidBackground from "./LiquidBackground";
 
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -75,6 +76,7 @@ export default function HeroSection() {
             quality={90}
             className="object-cover object-[56%_center] md:object-center brightness-110 contrast-105"
           />
+          <LiquidBackground imageSrc="/images/hero-portrait.jpg" />
         </motion.div>
       </motion.div>
 
@@ -94,6 +96,12 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
+      {/* Left-Side Full Background Glassmorphism (up to center vertical divider) */}
+      <div
+        className="hidden lg:block absolute inset-y-0 left-0 w-1/2 hero-left-glass pointer-events-none z-[1]"
+        aria-hidden="true"
+      />
+
       {/* Subtle Center Vertical Divider (Editorial Split) */}
       <div
         className="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px vertical-hairline pointer-events-none z-10"
@@ -104,15 +112,15 @@ export default function HeroSection() {
       <HeroNavbar />
 
       {/* Editorial Split Hero Content */}
-      <main className="relative z-20 flex-1 flex items-end w-full px-gutter-lg md:px-section lg:px-page-margin pb-gutter-xl md:pb-section pt-section">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <main className="relative z-20 flex-1 flex items-center lg:items-end w-full px-gutter-lg md:px-section lg:px-page-margin py-gutter-xl lg:pb-section lg:pt-section">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start lg:items-end">
           {/* Left Side: Dominant Hero Typography */}
           <div className="lg:col-span-6 flex flex-col gap-gutter-xs md:gap-gutter-sm lg:pr-gutter-xl">
             <motion.p
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="font-headline text-[20px] md:text-[28px] leading-[1.2] tracking-[-0.5px] font-normal text-pure-white/90"
+              className="font-headline text-[18px] sm:text-[22px] md:text-[28px] leading-[1.2] tracking-[-0.5px] font-normal text-pure-white/90"
             >
               Hey, I&apos;m
             </motion.p>
@@ -125,7 +133,7 @@ export default function HeroSection() {
                 delay: 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="font-display text-[68px] sm:text-[96px] md:text-[120px] lg:text-[148px] leading-[0.9] tracking-[-2px] lg:tracking-[-5px] font-extrabold text-pure-white select-none"
+              className="font-display text-[64px] sm:text-[96px] md:text-[120px] lg:text-[148px] leading-[0.9] tracking-[-2px] lg:tracking-[-5px] font-extrabold text-pure-white select-none"
             >
               ASIF
             </motion.h1>
@@ -140,20 +148,20 @@ export default function HeroSection() {
               delay: 0.12,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="lg:col-span-6 flex flex-col items-start lg:pl-section gap-gutter-lg max-w-lg lg:justify-self-end"
+            className="w-full lg:col-span-6 flex flex-col items-start lg:pl-section gap-gutter-lg max-w-lg lg:justify-self-end"
           >
-            <p className="font-body text-[16px] leading-[1.6] font-normal text-pure-white/90 text-pretty">
+            <p className="font-body text-[15px] sm:text-[16px] leading-[1.6] font-normal text-pure-white/90 text-pretty">
               Full-Stack Developer building modern web experiences with React,
               Next.js and the MERN stack.
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md">
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-gutter-md">
               <motion.a
                 href="#projects"
                 whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                 whileTap={shouldReduceMotion ? undefined : { y: 0 }}
                 transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-                className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-warm-orange text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:bg-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 sm:py-3 rounded-full bg-warm-orange text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:bg-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
               >
                 <span>View My Work</span>
                 <MdArrowOutward className="text-base" aria-hidden="true" />
@@ -164,7 +172,7 @@ export default function HeroSection() {
                 whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                 whileTap={shouldReduceMotion ? undefined : { y: 0 }}
                 transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-                className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-brown/75 border border-pure-white/25 text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:bg-pure-white/10 hover:border-pure-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white active:bg-pure-white/15"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 sm:py-3 rounded-full bg-dark-brown/75 border border-pure-white/25 text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:bg-pure-white/10 hover:border-pure-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white active:bg-pure-white/15"
               >
                 <span>About Me</span>
               </motion.a>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MdArrowOutward } from "react-icons/md";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home", isPrimary: true },
@@ -68,27 +68,22 @@ export default function HeroNavbar() {
         </div>
 
         {/* Compact Mobile Navigation Controls */}
-        <div className="flex md:hidden items-center gap-gutter-sm">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-pure-white/30 bg-deep-black/50 text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:border-warm-orange"
-          >
-            <span>Let&apos;s Talk</span>
-            <MdArrowOutward className="text-base" aria-hidden="true" />
-          </a>
-
+        <div className="flex md:hidden items-center">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-panel"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-pure-white/25 bg-deep-black/50 text-pure-white transition-colors duration-200 hover:border-warm-orange hover:text-warm-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
+            className="inline-flex items-center justify-center w-10 h-10 text-pure-white transition-colors duration-200 hover:text-warm-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
           >
             {mobileMenuOpen ? (
-              <FiX className="text-xl" aria-hidden="true" />
+              <FiX className="text-2xl" aria-hidden="true" />
             ) : (
-              <FiMenu className="text-xl" aria-hidden="true" />
+              <span className="flex flex-col items-end gap-1.5" aria-hidden="true">
+                <span className="block w-6 h-[1.5px] bg-current rounded-full" />
+                <span className="block w-4 h-[1.5px] bg-current rounded-full" />
+              </span>
             )}
           </button>
         </div>
@@ -121,6 +116,16 @@ export default function HeroNavbar() {
                   </a>
                 </li>
               ))}
+              <li className="pt-2 border-t border-pure-white/10">
+                <a
+                  href="#contact"
+                  onClick={closeMenu}
+                  className="inline-flex w-full items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-pure-white/30 bg-deep-black/50 text-pure-white font-label text-[14px] leading-[1.2] tracking-[0.2px] font-semibold transition-colors duration-200 hover:border-warm-orange"
+                >
+                  <span>Let&apos;s Talk</span>
+                  <MdArrowOutward className="text-base" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}

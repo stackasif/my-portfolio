@@ -87,10 +87,10 @@ body {
 
 .lighting-left-glow {
   background: radial-gradient(
-    circle at 14% 52%,
-    rgba(255, 90, 10, 0.28) 0%,
-    rgba(158, 33, 11, 0.18) 38%,
-    transparent 70%
+    circle at 18% 52%,
+    rgba(255, 95, 15, 0.42) 0%,
+    rgba(185, 38, 12, 0.26) 42%,
+    transparent 74%
   );
 }
 
@@ -111,4 +111,17 @@ body {
     rgba(255, 255, 255, 0.16) 82%,
     transparent 100%
   );
+}
+
+/* Left-half glassmorphism panel up to the center vertical divider */
+.hero-left-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 110, 30, 0.08) 0%,
+    rgba(255, 70, 10, 0.1) 50%,
+    rgba(20, 6, 2, 0.18) 100%
+  );
+  backdrop-filter: blur(100px) saturate(165%) brightness(1.08);
+  -webkit-backdrop-filter: blur(100px) saturate(165%) brightness(1.08);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.14);
 }

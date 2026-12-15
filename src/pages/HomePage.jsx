@@ -53,12 +53,15 @@ export default function HomePage() {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#0d0d0e]/35" />
-          <div className="absolute inset-0 opacity-80">
+          <div className="absolute inset-0 mix-blend-screen opacity-90">
             <LiquidFluid
-              TRANSPARENT={true}
+              TRANSPARENT={false}
+              BACK_COLOR="#000000"
               USE_BRAND_COLORS={true}
               BRAND_COLORS={["#f45b0a", "#ff8a3d", "#d94b08", "#ff9a52"]}
-              BRAND_COLOR_INTENSITY={0.18}
+              BRAND_COLOR_INTENSITY={0.4}
+              SPLAT_RADIUS={0.2}
+              BLOOM_INTENSITY={0.75}
               AUTOPLAY={true}
               KEYBOARD_COLOR_NAV={false}
             />

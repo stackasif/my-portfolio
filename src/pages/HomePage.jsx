@@ -126,7 +126,7 @@ export default function HomePage() {
               delay: 0.42,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center lg:items-end justify-between gap-5 lg:gap-8 w-full lg:pl-10 lg:pr-10"
+            className="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center lg:items-end justify-between gap-5 lg:gap-8 w-full lg:pl-4 lg:pr-10"
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <Link

@@ -41,7 +41,7 @@ export default function HomePage() {
     <main className="overflow-x-hidden">
       {/* ================= HERO ================= */}
       <section className="relative lg:h-screen w-full flex overflow-hidden bg-[#0d0d0e]">
-        {/* Full-bleed original background image */}
+        {/* Full-bleed original background image + subtle dark scrim for text contrast */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
@@ -51,6 +51,7 @@ export default function HomePage() {
             alt=""
             className="w-full h-full object-cover"
           />
+          <div className="absolute inset-0 bg-[#0d0d0e]/35" />
         </div>
 
         {/* Mobile subtle top black shadow layer */}

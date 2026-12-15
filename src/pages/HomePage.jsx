@@ -39,7 +39,7 @@ export default function HomePage() {
   return (
     <main className="overflow-x-hidden">
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen lg:h-screen w-full flex overflow-hidden bg-[#0d0d0e]">
+      <section className="relative lg:h-screen w-full flex overflow-hidden bg-[#0d0d0e]">
         {/* Full-bleed original background image */}
         <div
           aria-hidden="true"
@@ -64,7 +64,7 @@ export default function HomePage() {
         />
 
         {/* Bottom-aligned Hero Container */}
-        <div className="relative z-[2] w-full flex flex-col lg:grid lg:grid-cols-2 lg:items-end justify-end gap-8 lg:gap-0 px-6 pt-36 pb-8 lg:pt-20 lg:px-0 lg:pb-8">
+        <div className="relative z-[2] w-full flex flex-col lg:grid lg:grid-cols-2 lg:items-end justify-end gap-7 lg:gap-0 px-5 pt-32 pb-8 lg:pt-20 lg:px-0 lg:pb-8">
           {/* Left Column: Eyebrow + H1 + Support Text */}
           <div className="flex flex-col items-start gap-4 max-w-[550px] lg:max-w-none lg:pl-10 lg:pr-10">
             <motion.div
@@ -126,24 +126,24 @@ export default function HomePage() {
               delay: 0.42,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center lg:items-end justify-between gap-5 lg:gap-8 w-full lg:pl-4 lg:pr-10"
+            className="flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-5 lg:gap-8 w-full lg:pl-4 lg:pr-10"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center bg-[#f45b0a] hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-normal px-5 py-2.5 rounded-[10px] transition-colors"
+                className="inline-flex items-center justify-center bg-[#f45b0a] hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-normal px-5 py-3 lg:py-2.5 rounded-[10px] transition-colors w-full sm:w-auto"
               >
                 View my work
               </Link>
               <a
                 href="#aboutme"
-                className="inline-flex items-center justify-center bg-[#0d0d0e]/80 hover:bg-[#1c1c1e] border border-[#f5f5f7]/10 text-[#f5f5f7] text-sm font-normal px-5 py-2.5 rounded-[10px] transition-colors"
+                className="inline-flex items-center justify-center bg-[#0d0d0e]/70 hover:bg-[#1c1c1e] border border-[#f5f5f7]/15 text-[#f5f5f7] text-sm font-normal px-5 py-3 lg:py-2.5 rounded-[10px] transition-colors w-full sm:w-auto"
               >
                 About me
               </a>
             </div>
 
-            <div className="inline-flex items-center gap-2 shrink-0 pb-1">
+            <div className="inline-flex items-center gap-2 shrink-0 pb-1 self-end lg:self-auto">
               <span className="relative flex h-2.5 w-2.5 items-center justify-center">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#30d158] opacity-50" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#34c759]" />

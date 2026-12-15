@@ -189,7 +189,7 @@ export default function HomePage() {
             <FadeUp delay={0.08} className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden bg-[#1c1c1e] border border-white/[0.08] p-3">
                 <img
-                  src="/images/Asif.png"
+                  src="/images/asif.png"
                   alt="Asif - Asifwebcraft"
                   className="w-full aspect-square object-cover rounded-2xl"
                 />

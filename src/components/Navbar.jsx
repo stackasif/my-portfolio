@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function Navbar() {
@@ -68,7 +68,7 @@ export default function Navbar() {
           }}
         />
       )}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <div className="relative z-50 max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
         {/* Brand */}
         <Link
           to="/"
@@ -129,9 +129,26 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1c1c1e] border border-white/[0.08] text-[#f5f5f7]"
+            className="md:hidden relative inline-flex flex-col items-end justify-center w-9 h-9 gap-1.5 cursor-pointer"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <motion.span
+              animate={
+                mobileOpen
+                  ? { rotate: 45, y: 4, width: 22 }
+                  : { rotate: 0, y: 0, width: 24 }
+              }
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="block h-[1.5px] bg-[#f5f5f7] rounded-full origin-center"
+            />
+            <motion.span
+              animate={
+                mobileOpen
+                  ? { rotate: -45, y: -3.5, width: 22 }
+                  : { rotate: 0, y: 0, width: 16 }
+              }
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="block h-[1.5px] bg-[#f5f5f7] rounded-full origin-center"
+            />
           </button>
         </div>
       </div>
@@ -139,42 +156,77 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden bg-[#1c1c1e]/95 backdrop-blur-xl border-b border-white/[0.08] px-6 py-6 flex flex-col gap-4"
-          >
-            <a
-              href="/#aboutme"
-              onClick={(e) => handleHashNav(e, "#aboutme")}
-              className="text-base text-[#f5f5f7] py-1"
+          <>
+            {/* Subtle backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px]"
+            />
+
+            {/* Right-aligned rounded drawer */}
+            <motion.div
+              initial={{ opacity: 0, x: 40, y: -16, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 40, y: -16, scale: 0.96 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed top-0 right-0 z-40 w-[74%] max-w-[300px] bg-[#0d0d0e] border-l border-b border-white/[0.08] rounded-bl-3xl pt-24 pb-8 px-7 shadow-2xl flex flex-col gap-6"
             >
-              About
-            </a>
-            <Link to="/projects" className="text-base text-[#f5f5f7] py-1">
-              Works
-            </Link>
-            <a
-              href="/#services"
-              onClick={(e) => handleHashNav(e, "#services")}
-              className="text-base text-[#f5f5f7] py-1"
-            >
-              Services
-            </a>
-            <Link to="/blogs" className="text-base text-[#f5f5f7] py-1">
-              Blog
-            </Link>
-            <a
-              href="/#contact"
-              onClick={(e) => handleHashNav(e, "#contact")}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 bg-[#f45b0a] hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-medium px-5 py-3 rounded-full"
-            >
-              <span>Start a project</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </motion.div>
+              {[
+                { label: "About", type: "hash", to: "#aboutme" },
+                { label: "Works", type: "link", to: "/projects" },
+                { label: "Services", type: "hash", to: "#services" },
+                { label: "Blog", type: "link", to: "/blogs" },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: 14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.28,
+                    delay: 0.06 + idx * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {item.type === "hash" ? (
+                    <a
+                      href={`/${item.to}`}
+                      onClick={(e) => handleHashNav(e, item.to)}
+                      className="flex items-center gap-4 text-2xl font-normal text-[#f5f5f7] hover:text-[#f45b0a] transition-colors"
+                    >
+                      <span className="w-5 h-[2px] bg-[#f45b0a] shrink-0" />
+                      <span>{item.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      to={item.to}
+                      className="flex items-center gap-4 text-2xl font-normal text-[#f5f5f7] hover:text-[#f45b0a] transition-colors"
+                    >
+                      <span className="w-5 h-[2px] bg-[#f45b0a] shrink-0" />
+                      <span>{item.label}</span>
+                    </Link>
+                  )}
+                </motion.div>
+              ))}
+
+              <motion.a
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                href="/#contact"
+                onClick={(e) => handleHashNav(e, "#contact")}
+                className="mt-2 group inline-flex items-center justify-between gap-2 bg-[#0d0d0e] border border-[#f5f5f7]/10 p-1 rounded-[12px] w-full"
+              >
+                <span className="flex-1 text-center bg-[#f45b0a] group-hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-normal px-4 py-2.5 rounded-[9px] transition-colors">
+                  Start a project
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#f5f5f7] mr-1.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+              </motion.a>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

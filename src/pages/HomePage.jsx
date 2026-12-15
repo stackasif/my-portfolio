@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  ChevronRight,
   Clock,
   Sparkles,
   CheckCircle2,
@@ -131,13 +132,16 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center bg-[#f45b0a] hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-normal px-5 py-3 lg:py-2.5 rounded-[10px] transition-colors w-full sm:w-auto"
+                className="group inline-flex items-center justify-between gap-2 bg-[#0d0d0e] border border-[#f5f5f7]/10 p-1 rounded-[12px] w-full sm:w-auto transition-colors hover:border-[#f5f5f7]/20"
               >
-                View my work
+                <span className="flex-1 sm:flex-initial text-center bg-[#f45b0a] group-hover:bg-[#d94b08] text-[#f5f5f7] text-sm font-normal px-5 py-2.5 lg:py-2 rounded-[9px] transition-colors">
+                  View my work
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#f5f5f7] mr-1.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
               </Link>
               <a
                 href="#aboutme"
-                className="inline-flex items-center justify-center bg-[#0d0d0e]/70 hover:bg-[#1c1c1e] border border-[#f5f5f7]/15 text-[#f5f5f7] text-sm font-normal px-5 py-3 lg:py-2.5 rounded-[10px] transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center bg-[#0d0d0e]/70 hover:bg-[#1c1c1e] border border-[#f5f5f7]/15 text-[#f5f5f7] text-sm font-normal px-5 py-3 lg:py-2.5 rounded-[12px] transition-colors w-full sm:w-auto"
               >
                 About me
               </a>

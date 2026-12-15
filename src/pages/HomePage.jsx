@@ -64,9 +64,9 @@ export default function HomePage() {
         />
 
         {/* Bottom-aligned Hero Container */}
-        <div className="relative z-[2] w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-end justify-end lg:justify-between gap-8 lg:gap-10 px-6 pt-36 pb-8 lg:pt-20 lg:px-8 lg:pb-8">
+        <div className="relative z-[2] w-full flex flex-col lg:grid lg:grid-cols-2 lg:items-end justify-end gap-8 lg:gap-0 px-6 pt-36 pb-8 lg:pt-20 lg:px-0 lg:pb-8">
           {/* Left Column: Eyebrow + H1 + Support Text */}
-          <div className="flex flex-col items-start gap-4 max-w-[550px]">
+          <div className="flex flex-col items-start gap-4 max-w-[550px] lg:max-w-none lg:pl-10 lg:pr-10">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -126,7 +126,7 @@ export default function HomePage() {
               delay: 0.42,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center lg:items-end justify-between gap-5 lg:gap-8 w-full lg:w-auto lg:flex-1 lg:pl-8"
+            className="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center lg:items-end justify-between gap-5 lg:gap-8 w-full lg:pl-10 lg:pr-10"
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <Link

@@ -16,6 +16,7 @@ import { FadeUp, SectionLabel } from "../components/MotionPrimitives";
 import { siteConfig } from "../data/site";
 import { projectsData } from "../data/projects";
 import { blogsData } from "../data/blogs";
+import LiquidFluid from "../components/LiquidFluid";
 
 const workflowIcons = [Compass, PenTool, Code2, Rocket];
 
@@ -52,6 +53,16 @@ export default function HomePage() {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#0d0d0e]/35" />
+          <div className="absolute inset-0 opacity-80">
+            <LiquidFluid
+              TRANSPARENT={true}
+              USE_BRAND_COLORS={true}
+              BRAND_COLORS={["#f45b0a", "#ff8a3d", "#d94b08", "#ff9a52"]}
+              BRAND_COLOR_INTENSITY={0.18}
+              AUTOPLAY={true}
+              KEYBOARD_COLOR_NAV={false}
+            />
+          </div>
         </div>
 
         {/* Mobile subtle top black shadow layer */}

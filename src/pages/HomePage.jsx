@@ -53,6 +53,12 @@ export default function HomePage() {
           />
         </div>
 
+        {/* Mobile subtle top black shadow layer */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden pointer-events-none absolute top-0 inset-x-0 h-44 z-[1] bg-gradient-to-b from-[#0d0d0e]/85 via-[#0d0d0e]/40 to-transparent"
+        />
+
         {/* Left half dark glassmorphism blur feathered into navbar */}
         <div
           aria-hidden="true"

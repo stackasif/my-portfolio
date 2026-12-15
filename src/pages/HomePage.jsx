@@ -167,16 +167,16 @@ export default function HomePage() {
       </section>
 
       {/* ================= MARQUEE ================= */}
-      <div className="border-y border-white/[0.08] bg-[#1c1c1e]/40 py-5 overflow-hidden">
-        <div className="animate-marquee items-center gap-10">
+      <div className="border-y border-white/[0.08] bg-[#1c1c1e]/40 py-2.5 sm:py-4 overflow-hidden">
+        <div className="animate-marquee items-center gap-6 sm:gap-10">
           {[...Array(4)].map((_, loopIdx) => (
-            <div key={loopIdx} className="flex items-center gap-10 shrink-0 pr-10">
+            <div key={loopIdx} className="flex items-center gap-6 sm:gap-10 shrink-0 pr-6 sm:pr-10">
               {siteConfig.marqueeItems.map((item, idx) => (
-                <div key={`${loopIdx}-${idx}`} className="flex items-center gap-10">
-                  <span className="text-lg sm:text-xl font-medium tracking-tight text-[#a4a4ab] uppercase">
+                <div key={`${loopIdx}-${idx}`} className="flex items-center gap-6 sm:gap-10">
+                  <span className="text-xs sm:text-base font-normal tracking-wide text-[#a4a4ab] uppercase">
                     {item}
                   </span>
-                  <span className="text-[#f45b0a] text-xl">*</span>
+                  <span className="text-[#f45b0a] text-sm sm:text-lg">*</span>
                 </div>
               ))}
             </div>

@@ -58,11 +58,12 @@ export default function HomePage() {
               TRANSPARENT={false}
               BACK_COLOR="#000000"
               USE_BRAND_COLORS={true}
-              BRAND_COLORS={["#f45b0a", "#ff8a3d", "#d94b08", "#ff9a52"]}
-              BRAND_COLOR_INTENSITY={0.4}
-              SPLAT_RADIUS={0.2}
-              BLOOM_INTENSITY={0.75}
-              AUTOPLAY={true}
+              BRAND_COLORS={["#f45b0a", "#d94b08", "#b83b05"]}
+              BRAND_COLOR_INTENSITY={0.35}
+              SPLAT_RADIUS={0.18}
+              BLOOM_INTENSITY={0.35}
+              SUNRAYS={false}
+              AUTOPLAY={false}
               KEYBOARD_COLOR_NAV={false}
             />
           </div>
